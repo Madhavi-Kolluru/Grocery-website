@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CategoriesPage from './pages/Categories'
 import Home from './pages/Home'
+import Account from './pages/Account'
 import './App.css'
 
 const products = [
@@ -837,6 +838,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/categories" element={<CategoriesPage />} />
+        <Route path="/login" element={<Account />} />
+        <Route path="/my-account" element={<Account />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
