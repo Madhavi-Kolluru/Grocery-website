@@ -7,6 +7,8 @@ import CategoriesPage from './pages/Categories'
 import Home from './pages/Home'
 import Account from './pages/Account'
 import Checkout from './pages/Checkout'
+import { CartProvider, useCart } from "./hooks/useCart";
+import Cart from "./pages/Cart";
 import './App.css'
 
 const products = [
@@ -508,6 +510,7 @@ function Icon({ name, size = 20 }) {
 }
 
 function ProductsPage() {
+  const { addToCart: addProductToCart } = useCart();
   const [searchParams] = useSearchParams()
   const querySearch = searchParams.get('search') || ''
   const queryCategory = searchParams.get('category')
@@ -562,10 +565,15 @@ function ProductsPage() {
   }
 
   function addToCart(productId) {
-    setAddedToCart((current) =>
-      current.includes(productId) ? current : [...current, productId],
-    )
-  }
+  const product = products.find((item) => item.id === productId);
+  if (!product) return;
+
+  addProductToCart(product);
+
+  setAddedToCart((current) =>
+    current.includes(productId) ? current : [...current, productId]
+  );
+}
 
   return (
     <div className="storefront">
@@ -774,15 +782,17 @@ function ProductsPage() {
 }
 
 function HomePage() {
+  const { addToCart } = useCart();
+
   return (
     <div className="app-container">
       <Navbar />
       <main className="main-content">
-        <Home />
+        <Home onAddToCart={addToCart} />
       </main>
       <Footer />
     </div>
-  )
+  );
 }
 
 function CheckoutPage() {
@@ -799,18 +809,29 @@ function CheckoutPage() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/categories" element={<CategoriesPage />} />
-        <Route path="/login" element={<Account />} />
-        <Route path="/my-account" element={<Account />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
-  )
+    <CartProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/categories" element={<CategoriesPage />} />
+          <Route path="/login" element={<Account />} />
+          <Route path="/my-account" element={<Account />} />
+          <Route path="/cart" element={
+  <div className="app-container">
+    <Navbar />
+    <main className="main-content">
+      <Cart />
+    </main>
+    <Footer />
+  </div>
+} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </CartProvider>
+  );
 }
 
-export default App
+export default App;
