@@ -1,19 +1,26 @@
 import { useState } from "react";
 import "./Home.css";
+:
+const IMAGES = {
+    hero: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85",
+    fruits: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=80",
+    vegetables: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80",
+    dairy: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=500&q=80",
+    bakery: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80",
+    snacks: "https://images.unsplash.com/photo-1599599810694-b5b37304c041?auto=format&fit=crop&w=500&q=80",
+    beverages: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=80",
+    apple: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80",
+    banana: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=80",
+    tomato: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=500&q=80",
+    broccoli: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=500&q=80",
+    dealsLeaf: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80",
+    dealsBasket: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80",
+};
 
-/* ================= ICONS ================= */
 const Svg = ({ size = 20, children }) => (
-    <svg
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-    >
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
+        strokeLinejoin="round" aria-hidden="true">
         {children}
     </svg>
 );
@@ -54,23 +61,19 @@ const SeedlingIcon = ({ size }) => (
     </Svg>
 );
 
-/* ================= IMAGE SLOT =================
-   Loads /public/images/<file>. If the file is missing,
-   a dashed placeholder with the file name is shown instead. */
-function ImageSlot({ file, alt }) {
+function ImageSlot({ src, alt }) {
     const [failed, setFailed] = useState(false);
 
-    if (failed) {
-        return (
-            <div className="img-slot" role="img" aria-label={alt}>
-                <span>{file}</span>
-            </div>
-        );
+    if (!src || failed) {
+        return <div className="img-slot" role="img" aria-label={alt}>
+            <span>{alt || "Image unavailable"}</span>
+        </div>;
     }
-    return <img src={`/images/${file}`} alt={alt} onError={() => setFailed(true)} />;
+
+    return <img src={src} alt={alt} loading="lazy"
+        onError={() => setFailed(true)} />;
 }
 
-/* ================= DATA (edit freely) ================= */
 const features = [
     { icon: SeedlingIcon, title: "100% Fresh", text: "Farm sourced" },
     { icon: TruckIcon, title: "Same-Day Delivery", text: "At your doorstep" },
@@ -79,22 +82,21 @@ const features = [
 ];
 
 const categories = [
-    { name: "Fruits", file: "cat-fruits.png" },
-    { name: "Vegetables", file: "cat-vegetables.png" },
-    { name: "Dairy & Eggs", file: "cat-dairy.png" },
-    { name: "Bakery", file: "cat-bakery.png" },
-    { name: "Snacks", file: "cat-snacks.png" },
-    { name: "Beverages", file: "cat-beverages.png" },
+    { name: "Fruits", img: IMAGES.fruits },
+    { name: "Vegetables", img: IMAGES.vegetables },
+    { name: "Dairy & Eggs", img: IMAGES.dairy },
+    { name: "Bakery", img: IMAGES.bakery },
+    { name: "Snacks", img: IMAGES.snacks },
+    { name: "Beverages", img: IMAGES.beverages },
 ];
 
 const bestsellers = [
-    { name: "Red Apples", weight: "500 g", price: 120, old: 140, badge: "15% OFF", file: "apple.png" },
-    { name: "Banana (Robusta)", weight: "1 kg", price: 48, file: "banana.png" },
-    { name: "Tomatoes", weight: "500 g", price: 30, file: "tomato.png" },
-    { name: "Broccoli", weight: "250 g", price: 60, file: "broccoli.png" },
+    { name: "Red Apples", weight: "500 g", price: 120, old: 140, badge: "15% OFF", img: IMAGES.apple },
+    { name: "Banana (Robusta)", weight: "1 kg", price: 48, img: IMAGES.banana },
+    { name: "Tomatoes", weight: "500 g", price: 30, img: IMAGES.tomato },
+    { name: "Broccoli", weight: "250 g", price: 60, img: IMAGES.broccoli },
 ];
 
-/* ================= PRODUCT CARD ================= */
 function ProductCard({ p, onAdd }) {
     const [qty, setQty] = useState(1);
     const [liked, setLiked] = useState(false);
@@ -102,16 +104,13 @@ function ProductCard({ p, onAdd }) {
     return (
         <article className="product-card">
             {p.badge && <span className="badge">{p.badge}</span>}
-            <button
-                className={`wish ${liked ? "liked" : ""}`}
-                aria-label="Add to wishlist"
-                onClick={() => setLiked(!liked)}
-            >
+            <button className={`wish ${liked ? "liked" : ""}`}
+                aria-label="Add to wishlist" onClick={() => setLiked(!liked)}>
                 <HeartIcon size={16} />
             </button>
 
             <div className="product-img">
-                <ImageSlot file={p.file} alt={p.name} />
+                <ImageSlot src={p.img} alt={p.name} />
             </div>
 
             <h3>{p.name}</h3>
@@ -123,24 +122,24 @@ function ProductCard({ p, onAdd }) {
 
             <div className="card-actions">
                 <div className="qty">
-                    <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease quantity">−</button>
+                    <button onClick={() => setQty(Math.max(1, qty - 1))}
+                        aria-label="Decrease quantity">−</button>
                     <span>{qty}</span>
-                    <button onClick={() => setQty(qty + 1)} aria-label="Increase quantity">+</button>
+                    <button onClick={() => setQty(qty + 1)}
+                        aria-label="Increase quantity">+</button>
                 </div>
-                <button className="btn btn-sm" onClick={() => onAdd(p, qty)}>Add to Cart</button>
+                <button className="btn btn-sm" onClick={() => onAdd(p, qty)}>
+                    Add to Cart
+                </button>
             </div>
         </article>
     );
 }
 
-/* ================= HOME PAGE =================
-   Optional prop: onAddToCart(product, qty)
-   Your friends can pass it from their cart logic. */
 export default function Home({ onAddToCart = () => { } }) {
     return (
         <div className="home">
             <main>
-                {/* HERO */}
                 <section className="hero">
                     <div className="container hero-inner">
                         <div className="hero-copy">
@@ -158,39 +157,33 @@ export default function Home({ onAddToCart = () => { } }) {
                         </div>
                     </div>
                     <div className="hero-img">
-                        <ImageSlot file="hero.png" alt="Basket of fresh vegetables and fruits" />
+                        <ImageSlot src={IMAGES.hero} alt="Fresh vegetables and fruits" />
                     </div>
                 </section>
 
-                {/* FEATURES STRIP */}
                 <section className="features">
                     <div className="container features-inner">
                         {features.map(({ icon: Icon, title, text }) => (
                             <div className="feature" key={title}>
                                 <Icon size={30} />
-                                <div>
-                                    <strong>{title}</strong>
-                                    <span>{text}</span>
-                                </div>
+                                <div><strong>{title}</strong><span>{text}</span></div>
                             </div>
                         ))}
                     </div>
                 </section>
 
-                {/* SHOP BY CATEGORY */}
                 <section className="container section">
                     <h2 className="section-title center"><span>Shop by Category</span></h2>
                     <div className="cat-row">
                         {categories.map((c) => (
                             <a href="/categories" className="cat-tile" key={c.name}>
-                                <ImageSlot file={c.file} alt={c.name} />
+                                <ImageSlot src={c.img} alt={c.name} />
                                 <span>{c.name}</span>
                             </a>
                         ))}
                     </div>
                 </section>
 
-                {/* BESTSELLERS */}
                 <section className="container section">
                     <div className="section-head">
                         <h2 className="section-title">Bestsellers</h2>
@@ -205,16 +198,12 @@ export default function Home({ onAddToCart = () => { } }) {
                     </div>
                 </section>
 
-                {/* WEEKEND DEALS BANNER */}
-                <section className="container">
+                <section className="container deals-section">
                     <div className="deals">
                         <div className="deals-left">
-                            <ImageSlot file="deals-leaf.png" alt="" />
+                            <ImageSlot src={IMAGES.dealsLeaf} alt="Fresh green leaves" />
                         </div>
-                        <h2 className="deals-title">
-                            <span>Weekend</span>
-                            <span>Fresh Deals</span>
-                        </h2>
+                        <h2 className="deals-title"><span>Weekend</span><span>Fresh Deals</span></h2>
                         <div className="deals-offer">
                             <strong>Upto 40% OFF</strong>
                             <p>on selected fruits &amp; vegetables</p>
@@ -223,7 +212,7 @@ export default function Home({ onAddToCart = () => { } }) {
                             </a>
                         </div>
                         <div className="deals-right">
-                            <ImageSlot file="deals-basket.png" alt="Crate of fresh vegetables" />
+                            <ImageSlot src={IMAGES.dealsBasket} alt="Basket of fresh vegetables" />
                         </div>
                     </div>
                 </section>
