@@ -62,56 +62,52 @@ function Categories() {
     )}`;
   };
 
-  return (
-    <>
-      <Navbar />
+return (
+  <>
+    <main className="categories-page">
+      <section className="categories-container">
 
-      <main className="categories-page">
-        <section className="categories-container">
+        <div className="categories-heading">
+          <h1>Shop by Category</h1>
 
-          <div className="categories-heading">
-            <h1>Shop by Category</h1>
+          <p>
+            Explore a wide range of fresh groceries,
+            <br />
+            all in one place.
+          </p>
+        </div>
 
-            <p>
-              Explore a wide range of fresh groceries,
-              <br />
-              all in one place.
-            </p>
-          </div>
-
-          <div className="categories-grid">
-            {categories.map((category) => (
-              <div
-                className="category-card"
-                key={category.id}
-                onClick={() => handleCategoryClick(category.name)}
-                role="link"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleCategoryClick(category.name);
-                  }
-                }}
-              >
-                <div className="category-image">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                  />
-                </div>
-
-                <h3>{category.name}</h3>
+        <div className="categories-grid">
+          {categories.map((category) => (
+            <div
+              className="category-card"
+              key={category.id}
+              onClick={() => handleCategoryClick(category.name)}
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleCategoryClick(category.name);
+                }
+              }}
+            >
+              <div className="category-image">
+                <img
+                  src={category.image}
+                  alt={category.name}
+                />
               </div>
-            ))}
-          </div>
 
-        </section>
-      </main>
+              <h3>{category.name}</h3>
+            </div>
+          ))}
+        </div>
 
-      <Footer />
-    </>
-  );
+      </section>
+    </main>
+  </>
+);
 }
 
 export default Categories;
