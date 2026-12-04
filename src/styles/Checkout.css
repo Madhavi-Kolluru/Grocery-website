@@ -1,0 +1,559 @@
+
+.checkout-page {
+  min-height: 75vh;
+  background: #fff8ed;
+  padding: 25px 5% 55px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: #202018;
+}
+
+.checkout-container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.checkout-breadcrumb {
+  font-size: 13px;
+  color: #656454;
+  margin-bottom: 22px;
+}
+
+.checkout-breadcrumb span {
+  margin: 0 8px;
+  color: #82905b;
+}
+
+/* Progress steps */
+
+.checkout-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 560px;
+  margin: 0 auto 35px;
+}
+
+.checkout-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #858579;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 75px;
+}
+
+.step-circle {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #e9e7dc;
+  color: #858579;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.checkout-step.active {
+  color: #263d12;
+}
+
+.checkout-step.active .step-circle {
+  background: #4c641f;
+  color: white;
+}
+
+.step-line {
+  height: 2px;
+  background: #dedbcf;
+  flex: 1;
+  margin-top: 12px;
+  max-width: 145px;
+}
+
+.step-line.completed {
+  background: #718545;
+}
+
+/* Main checkout layout */
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.delivery-section,
+.order-summary {
+  background: rgba(255, 253, 247, 0.7);
+  border: 1px solid #eee5d5;
+  border-radius: 17px;
+  padding: 23px;
+  box-shadow: 0 4px 15px rgba(80, 65, 35, 0.045);
+}
+
+.delivery-section h2,
+.order-summary h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  margin: 0 0 20px;
+  color: #202018;
+}
+
+/* Address cards */
+
+.address-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid #e8e3d7;
+  border-radius: 12px;
+  margin-bottom: 13px;
+  cursor: pointer;
+  background: #fffdf8;
+  transition: 0.25s ease;
+}
+
+.address-card:hover {
+  border-color: #9aa875;
+}
+
+.address-card.selected {
+  background: #f3f2e5;
+  border: 1.5px solid #87965a;
+}
+
+.address-card input {
+  width: 18px;
+  height: 18px;
+  accent-color: #526a27;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.address-details {
+  flex: 1;
+}
+
+.address-details h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+  color: #26271d;
+}
+
+.address-details p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 2px 0;
+  color: #626153;
+}
+
+.address-check {
+  width: 19px;
+  height: 19px;
+  background: #4f681f;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Add address */
+
+.add-address-btn {
+  margin-top: 5px;
+  padding: 10px 13px;
+  border: 1px solid #eee6d6;
+  border-radius: 9px;
+  background: transparent;
+  color: #4d641f;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add-address-btn:hover {
+  background: #f1efdf;
+}
+
+.add-address-btn span {
+  font-size: 19px;
+  margin-right: 5px;
+}
+
+.new-address-form {
+  margin: 15px 0;
+}
+
+.new-address-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.new-address-form textarea {
+  width: 100%;
+  min-height: 85px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dcd5c5;
+  border-radius: 9px;
+  background: #fffdf8;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  outline-color: #718545;
+}
+
+/* Order summary */
+
+.order-summary {
+  padding: 23px;
+}
+
+.summary-products {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #eee9de;
+}
+
+.summary-product img {
+  width: 49px;
+  height: 49px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: #f2eadc;
+}
+
+.summary-product-info {
+  flex: 1;
+}
+
+.summary-product-info h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.summary-product-info p {
+  color: #777566;
+  font-size: 12px;
+  margin: 0;
+}
+
+.summary-product strong {
+  font-size: 13px;
+  color: #29291f;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.summary-total strong {
+  font-size: 21px;
+}
+
+.continue-payment-btn {
+  width: 100%;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #4c641e;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.continue-payment-btn:hover {
+  background: #344a13;
+  transform: translateY(-2px);
+}
+
+.continue-payment-btn span {
+  font-size: 18px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+  .checkout-page {
+    padding: 22px 4% 40px;
+  }
+
+  .checkout-content {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .delivery-section,
+  .order-summary {
+    padding: 19px;
+  }
+
+  .checkout-steps {
+    margin-bottom: 27px;
+  }
+}
+
+@media (max-width: 450px) {
+  .checkout-page {
+    padding: 18px 13px 35px;
+  }
+
+  .checkout-step {
+    font-size: 11px;
+    min-width: 65px;
+  }
+
+  .step-line {
+    max-width: 75px;
+  }
+
+  .delivery-section h2,
+  .order-summary h2 {
+    font-size: 19px;
+  }
+
+  .address-card {
+    padding: 12px 10px;
+    gap: 9px;
+  }
+
+  .address-details p {
+    font-size: 11px;
+  }
+}
+
+
+
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.quantity-controls button {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #ddd5c5;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #42591d;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.quantity-controls span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.delete-product {
+  border: none;
+  background: transparent;
+  color: #b94b3d;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.delete-product:hover {
+  transform: scale(1.15);
+}
+
+.empty-cart {
+  padding: 25px 5px;
+  text-align: center;
+  color: #777566;
+  font-size: 14px;
+}
+
+.continue-payment-btn:disabled {
+  background: #a7aa98;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.summary-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+
+
+
+/* ADD NEW ADDRESS BUTTON */
+
+.add-address-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 12px 20px;
+  background: #e6f3f3;
+  color: #087f8c;
+  border: 1px dashed #087f8c;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-address-btn:hover {
+  background: #087f8c;
+  color: #fff;
+}
+
+/* ADD ADDRESS FORM */
+
+.address-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 22px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e3ebeb;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  animation: addressSlide 0.3s ease;
+}
+
+@keyframes addressSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.address-form h3 {
+  margin: 0 0 5px;
+  color: #222;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.address-form input,
+.address-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: #f8fbfb;
+  border: 1px solid #dce6e6;
+  border-radius: 9px;
+  color: #333;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+.address-form input::placeholder,
+.address-form textarea::placeholder {
+  color: #929e9e;
+}
+
+.address-form input:hover,
+.address-form textarea:hover {
+  border-color: #a8cccc;
+}
+
+.address-form input:focus,
+.address-form textarea:focus {
+  background: #fff;
+  border-color: #087f8c;
+  box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.10);
+}
+
+.address-form textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* SAVE ADDRESS BUTTON */
+
+.save-address-btn {
+  width: 100%;
+  padding: 14px 20px;
+  background: #087f8c;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.save-address-btn:hover {
+  background: #066b76;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(8, 127, 140, 0.2);
+}
+
+.save-address-btn:active {
+  transform: translateY(0);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 576px) {
+  .address-form {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .address-form h3 {
+    font-size: 17px;
+  }
+
+  .address-form input,
+  .address-form textarea {
+    padding: 12px;
+  }
+}

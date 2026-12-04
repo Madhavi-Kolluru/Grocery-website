@@ -1,3 +1,4 @@
+
 import { useMemo, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
 import Navbar from './components/Navbar'
@@ -5,6 +6,7 @@ import Footer from './components/Footer'
 import CategoriesPage from './pages/Categories'
 import Home from './pages/Home'
 import Account from './pages/Account'
+import Checkout from './pages/Checkout'
 import './App.css'
 
 const products = [
@@ -16,8 +18,7 @@ const products = [
     oldPrice: 140,
     unit: '500 g',
     rating: 4.8,
-    image:
-      'https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?auto=format&fit=crop&w=700&q=85',
     badge: '15% OFF',
   },
   {
@@ -27,8 +28,7 @@ const products = [
     price: 48,
     unit: '1 kg',
     rating: 4.6,
-    image:
-      'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 3,
@@ -37,8 +37,7 @@ const products = [
     price: 30,
     unit: '500 g',
     rating: 4.5,
-    image:
-      'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 4,
@@ -47,8 +46,7 @@ const products = [
     price: 60,
     unit: '250 g',
     rating: 4.7,
-    image:
-      'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 5,
@@ -57,8 +55,7 @@ const products = [
     price: 58,
     unit: '100 g',
     rating: 4.8,
-    image:
-      'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 6,
@@ -67,8 +64,7 @@ const products = [
     price: 72,
     unit: '1 L',
     rating: 4.9,
-    image:
-      'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 7,
@@ -77,8 +73,7 @@ const products = [
     price: 180,
     unit: '1 kg',
     rating: 4.9,
-    image:
-      'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 8,
@@ -87,8 +82,7 @@ const products = [
     price: 85,
     unit: '500 g',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 9,
@@ -97,8 +91,7 @@ const products = [
     price: 34,
     unit: '1 kg',
     rating: 4.5,
-    image:
-      'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 10,
@@ -107,8 +100,7 @@ const products = [
     price: 96,
     unit: '6 pcs',
     rating: 4.7,
-    image:
-      'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 11,
@@ -117,8 +109,7 @@ const products = [
     price: 90,
     unit: '400 g',
     rating: 4.6,
-    image:
-      'https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 12,
@@ -127,8 +118,7 @@ const products = [
     price: 145,
     unit: '200 g',
     rating: 4.3,
-    image:
-      'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 13,
@@ -137,8 +127,7 @@ const products = [
     price: 75,
     unit: '1 kg',
     rating: 4.5,
-    image:
-      'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 14,
@@ -147,8 +136,7 @@ const products = [
     price: 42,
     unit: '500 g',
     rating: 4.2,
-    image:
-      'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 15,
@@ -157,8 +145,7 @@ const products = [
     price: 45,
     unit: '400 g',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 16,
@@ -167,8 +154,7 @@ const products = [
     price: 65,
     unit: '400 g',
     rating: 4.1,
-    image:
-      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 17,
@@ -177,8 +163,7 @@ const products = [
     price: 35,
     unit: '150 g',
     rating: 4.2,
-    image:
-      'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 18,
@@ -187,8 +172,7 @@ const products = [
     price: 55,
     unit: '300 ml',
     rating: 4.7,
-    image:
-      'https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 19,
@@ -197,8 +181,7 @@ const products = [
     price: 89,
     unit: '1 pc',
     rating: 4.3,
-    image:
-      'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 20,
@@ -207,8 +190,7 @@ const products = [
     price: 32,
     unit: '200 g',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 21,
@@ -217,8 +199,7 @@ const products = [
     price: 115,
     unit: '200 g',
     rating: 4.8,
-    image:
-      'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 22,
@@ -227,8 +208,7 @@ const products = [
     price: 120,
     unit: '4 pcs',
     rating: 4.6,
-    image:
-      'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 23,
@@ -237,8 +217,7 @@ const products = [
     price: 68,
     unit: '200 g',
     rating: 4.2,
-    image:
-      'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 24,
@@ -247,8 +226,7 @@ const products = [
     price: 60,
     unit: '500 ml',
     rating: 4.5,
-    image:
-      'https://images.unsplash.com/photo-1513558161293-cdab7a9a7a5b?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1513558161293-cdab7a9a7a5b?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 25,
@@ -257,8 +235,7 @@ const products = [
     price: 110,
     unit: '500 g',
     rating: 4.6,
-    image:
-      'https://images.unsplash.com/photo-1541344999736-83eca272f6fc?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1541344999736-83eca272f6fc?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 26,
@@ -267,8 +244,7 @@ const products = [
     price: 28,
     unit: '500 g',
     rating: 4.2,
-    image:
-      'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 27,
@@ -277,8 +253,7 @@ const products = [
     price: 78,
     unit: '400 g',
     rating: 4.7,
-    image:
-      'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 28,
@@ -287,8 +262,7 @@ const products = [
     price: 85,
     unit: '2 pcs',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 29,
@@ -297,8 +271,7 @@ const products = [
     price: 75,
     unit: '80 g',
     rating: 4.3,
-    image:
-      'https://images.unsplash.com/photo-1599599810694-b5ac4ddf8a9b?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1599599810694-b5ac4ddf8a9b?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 30,
@@ -307,8 +280,7 @@ const products = [
     price: 125,
     unit: '250 ml',
     rating: 4.6,
-    image:
-      'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 31,
@@ -317,8 +289,7 @@ const products = [
     price: 95,
     unit: '500 g',
     rating: 4.2,
-    image:
-      'https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 32,
@@ -327,8 +298,7 @@ const products = [
     price: 38,
     unit: '2 pcs',
     rating: 4.5,
-    image:
-      'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 33,
@@ -337,8 +307,7 @@ const products = [
     price: 92,
     unit: '200 g',
     rating: 4.6,
-    image:
-      'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 34,
@@ -347,8 +316,7 @@ const products = [
     price: 70,
     unit: '250 g',
     rating: 4.3,
-    image:
-      'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 35,
@@ -357,8 +325,7 @@ const products = [
     price: 130,
     unit: '200 g',
     rating: 4.5,
-    image:
-      'https://images.unsplash.com/photo-1536591375667-f4ad9a29e8ed?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1536591375667-f4ad9a29e8ed?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 36,
@@ -367,8 +334,7 @@ const products = [
     price: 88,
     unit: '1 L',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 37,
@@ -377,8 +343,7 @@ const products = [
     price: 65,
     unit: '1 pc',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 38,
@@ -387,8 +352,7 @@ const products = [
     price: 52,
     unit: '500 g',
     rating: 4.5,
-    image:
-      'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 39,
@@ -397,8 +361,7 @@ const products = [
     price: 145,
     unit: '500 ml',
     rating: 4.8,
-    image:
-      'https://images.unsplash.com/photo-1501446529957-6226bd447c46?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1501446529957-6226bd447c46?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 40,
@@ -407,8 +370,7 @@ const products = [
     price: 110,
     unit: '2 pcs',
     rating: 4.7,
-    image:
-      'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 41,
@@ -417,8 +379,7 @@ const products = [
     price: 99,
     unit: '100 g',
     rating: 4.6,
-    image:
-      'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 42,
@@ -427,8 +388,7 @@ const products = [
     price: 40,
     unit: '750 ml',
     rating: 4.2,
-    image:
-      'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 43,
@@ -437,8 +397,7 @@ const products = [
     price: 150,
     unit: '125 g',
     rating: 4.8,
-    image:
-      'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 44,
@@ -447,8 +406,7 @@ const products = [
     price: 44,
     unit: '1 pc',
     rating: 4.1,
-    image:
-      'https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 45,
@@ -457,8 +415,7 @@ const products = [
     price: 75,
     unit: '2 pcs',
     rating: 4.5,
-    image:
-      'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 46,
@@ -467,8 +424,7 @@ const products = [
     price: 40,
     unit: '500 g',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 47,
@@ -477,8 +433,7 @@ const products = [
     price: 48,
     unit: '100 g',
     rating: 4.3,
-    image:
-      'https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=700&q=85',
   },
   {
     id: 48,
@@ -487,8 +442,7 @@ const products = [
     price: 95,
     unit: '500 g',
     rating: 4.4,
-    image:
-      'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=700&q=85',
+    image: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=700&q=85',
   },
 ]
 
@@ -831,6 +785,18 @@ function HomePage() {
   )
 }
 
+function CheckoutPage() {
+  return (
+    <div className="app-container">
+      <Navbar />
+      <main className="main-content">
+        <Checkout />
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -840,10 +806,11 @@ function App() {
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/login" element={<Account />} />
         <Route path="/my-account" element={<Account />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )
 }
 
-export default App;
+export default App

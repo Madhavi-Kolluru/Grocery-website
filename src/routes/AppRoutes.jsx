@@ -10,6 +10,7 @@ function AppRoutes() {
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/categories" element={<Categories />} />
+                <Route path="/checkout" element={<Checkout />} />
             </Routes>
         </BrowserRouter>
     );
