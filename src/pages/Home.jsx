@@ -1,6 +1,5 @@
 import { useState } from "react";
 import "./Home.css";
-:
 const IMAGES = {
     hero: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85",
     fruits: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=80",
