@@ -13,30 +13,30 @@ export function CartProvider({ children }) {
     localStorage.setItem("freshcartCart", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  const addToCart = (product) => {
-    setCartItems((currentItems) => {
-      const existingItem = currentItems.find(
-        (item) => item.id === product.id
+  const addToCart = (product, quantity = 1) => {
+  setCartItems((currentItems) => {
+    const existingItem = currentItems.find(
+      (item) => item.id === product.id
+    );
+
+    if (existingItem) {
+      return currentItems.map((item) =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + quantity }
+          : item
       );
+    }
 
-      if (existingItem) {
-        return currentItems.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [
-        ...currentItems,
-        {
-          ...product,
-          weight: product.weight || product.unit || "",
-          quantity: 1,
-        },
-      ];
-    });
-  };
+    return [
+      ...currentItems,
+      {
+        ...product,
+        weight: product.weight || product.unit || "",
+        quantity: quantity,
+      },
+    ];
+  });
+};
 
   const updateQuantity = (id, quantity) => {
     if (quantity < 1) return;
