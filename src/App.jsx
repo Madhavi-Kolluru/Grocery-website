@@ -9,6 +9,9 @@ import Account from './pages/Account'
 import Checkout from './pages/Checkout'
 import { CartProvider, useCart } from "./hooks/useCart";
 import Cart from "./pages/Cart";
+import { WishlistProvider } from "./hooks/useWishlist";
+import { useWishlist } from "./hooks/useWishlist";
+import Wishlist from "./pages/Wishlist";
 import './App.css'
 
 const products = [
@@ -511,6 +514,7 @@ function Icon({ name, size = 20 }) {
 
 function ProductsPage() {
   const { addToCart: addProductToCart } = useCart();
+  const { addToWishlist, removeFromWishlist, isWishlisted } = useWishlist();
   const [searchParams] = useSearchParams()
   const querySearch = searchParams.get('search') || ''
   const queryCategory = searchParams.get('category')
@@ -524,7 +528,6 @@ function ProductsPage() {
   const [minRating, setMinRating] = useState(0)
   const [sortBy, setSortBy] = useState('popularity')
   const [page, setPage] = useState(1)
-  const [favorites, setFavorites] = useState([])
   const [addedToCart, setAddedToCart] = useState([])
 
   const filteredProducts = useMemo(() => {
@@ -556,13 +559,13 @@ function ProductsPage() {
     )
   }
 
-  function toggleFavorite(productId) {
-    setFavorites((current) =>
-      current.includes(productId)
-        ? current.filter((id) => id !== productId)
-        : [...current, productId],
-    )
+  function toggleFavorite(product) {
+  if (isWishlisted(product.id)) {
+    removeFromWishlist(product.id);
+  } else {
+    addToWishlist(product);
   }
+}
 
   function addToCart(productId) {
   const product = products.find((item) => item.id === productId);
@@ -588,15 +591,17 @@ function ProductsPage() {
           <aside className="filters" aria-label="Product filters">
             <div className="filter-heading-row">
               <h2>Filters</h2>
-              {(selectedCategories.length > 0 || minRating > 0 || maxPrice < 500) && (
+              {(selectedCategories.length > 0 ||
+                minRating > 0 ||
+                maxPrice < 500) && (
                 <button
                   type="button"
                   className="clear-filters"
                   onClick={() => {
-                    setSelectedCategories([])
-                    setMinRating(0)
-                    setMaxPrice(500)
-                    setPage(1)
+                    setSelectedCategories([]);
+                    setMinRating(0);
+                    setMaxPrice(500);
+                    setPage(1);
                   }}
                 >
                   Clear
@@ -634,8 +639,8 @@ function ProductsPage() {
                 value={maxPrice}
                 aria-label="Maximum price"
                 onChange={(event) => {
-                  setMaxPrice(Number(event.target.value))
-                  setPage(1)
+                  setMaxPrice(Number(event.target.value));
+                  setPage(1);
                 }}
               />
               <div className="price-labels">
@@ -654,11 +659,13 @@ function ProductsPage() {
                       name="rating"
                       checked={minRating === rating.value}
                       onChange={() => {
-                        setMinRating(rating.value)
-                        setPage(1)
+                        setMinRating(rating.value);
+                        setPage(1);
                       }}
                     />
-                    <span className="stars" aria-hidden="true">★</span>
+                    <span className="stars" aria-hidden="true">
+                      ★
+                    </span>
                     <span>{rating.label}</span>
                     <span className="option-count">({rating.count})</span>
                   </label>
@@ -672,7 +679,8 @@ function ProductsPage() {
               <div>
                 <h1>All Products</h1>
                 <p className="results-count">
-                  Showing {startItem} – {endItem} of {filteredProducts.length} products
+                  Showing {startItem} – {endItem} of {filteredProducts.length}{" "}
+                  products
                 </p>
               </div>
               <label className="sort-control">
@@ -680,8 +688,8 @@ function ProductsPage() {
                 <select
                   value={sortBy}
                   onChange={(event) => {
-                    setSortBy(event.target.value)
-                    setPage(1)
+                    setSortBy(event.target.value);
+                    setPage(1);
                   }}
                   aria-label="Sort products"
                 >
@@ -699,19 +707,27 @@ function ProductsPage() {
                 {visibleProducts.map((product) => (
                   <article className="product-card" key={product.id}>
                     <div className="product-image-wrap">
-                      <img src={product.image} alt={product.name} loading="lazy" />
-                      {product.badge && <span className="sale-badge">{product.badge}</span>}
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        loading="lazy"
+                      />
+                      {product.badge && (
+                        <span className="sale-badge">{product.badge}</span>
+                      )}
                       <button
                         type="button"
-                        className={`favorite-button ${favorites.includes(product.id) ? 'is-favorite' : ''}`}
-                        aria-label={`${favorites.includes(product.id) ? 'Remove' : 'Add'} ${product.name} ${favorites.includes(product.id) ? 'from' : 'to'} wishlist`}
-                        onClick={() => toggleFavorite(product.id)}
+                        className={`favorite-button ${isWishlisted(product.id) ? "is-favorite" : ""}`}
+                        aria-label={`${isWishlisted(product.id) ? "Remove" : "Add"} ${product.name} ${isWishlisted(product.id) ? "from" : "to"} wishlist`}
+                        onClick={() => toggleFavorite(product)}
                       >
                         <Icon name="heart" size={19} />
                       </button>
                     </div>
                     <div className="product-info">
-                      <span className="product-category">{product.category}</span>
+                      <span className="product-category">
+                        {product.category}
+                      </span>
                       <h2>{product.name}</h2>
                       <p className="product-unit">{product.unit}</p>
                       <div className="product-price">
@@ -724,7 +740,9 @@ function ProductsPage() {
                         aria-live="polite"
                         onClick={() => addToCart(product.id)}
                       >
-                        {addedToCart.includes(product.id) ? 'Added to Cart ✓' : 'Add to Cart'}
+                        {addedToCart.includes(product.id)
+                          ? "Added to Cart ✓"
+                          : "Add to Cart"}
                       </button>
                     </div>
                   </article>
@@ -732,9 +750,13 @@ function ProductsPage() {
               </div>
             ) : (
               <div className="empty-state">
-                <span className="empty-icon" aria-hidden="true">🧺</span>
+                <span className="empty-icon" aria-hidden="true">
+                  🧺
+                </span>
                 <h2>No products found</h2>
-                <p>Try changing your search or filters to find what you need.</p>
+                <p>
+                  Try changing your search or filters to find what you need.
+                </p>
               </div>
             )}
 
@@ -749,17 +771,21 @@ function ProductsPage() {
                 >
                   <Icon name="arrowLeft" size={18} />
                 </button>
-                {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => (
-                  <button
-                    type="button"
-                    key={pageNumber}
-                    className={`page-number ${pageNumber === currentPage ? 'selected' : ''}`}
-                    aria-current={pageNumber === currentPage ? 'page' : undefined}
-                    onClick={() => setPage(pageNumber)}
-                  >
-                    {pageNumber}
-                  </button>
-                ))}
+                {Array.from({ length: pageCount }, (_, index) => index + 1).map(
+                  (pageNumber) => (
+                    <button
+                      type="button"
+                      key={pageNumber}
+                      className={`page-number ${pageNumber === currentPage ? "selected" : ""}`}
+                      aria-current={
+                        pageNumber === currentPage ? "page" : undefined
+                      }
+                      onClick={() => setPage(pageNumber)}
+                    >
+                      {pageNumber}
+                    </button>
+                  ),
+                )}
                 <button
                   type="button"
                   className="page-arrow"
@@ -775,10 +801,12 @@ function ProductsPage() {
         </div>
       </main>
       <footer className="site-footer">
-        <p>FreshCart <span>·</span> Fresh choices, delivered with care.</p>
+        <p>
+          FreshCart <span>·</span> Fresh choices, delivered with care.
+        </p>
       </footer>
     </div>
-  )
+  );
 }
 
 function HomePage() {
@@ -809,6 +837,7 @@ function CheckoutPage() {
 
 function App() {
   return (
+    <WishlistProvider>
     <CartProvider>
       <BrowserRouter>
         <Routes>
@@ -828,9 +857,19 @@ function App() {
 } />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/wishlist" element={
+  <div className="app-container">
+    <Navbar />
+    <main className="main-content">
+      <Wishlist />
+    </main>
+    <Footer />
+  </div>
+} />
         </Routes>
       </BrowserRouter>
     </CartProvider>
+    </WishlistProvider>
   );
 }
 
