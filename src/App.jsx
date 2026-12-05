@@ -13,6 +13,7 @@ import { WishlistProvider } from "./hooks/useWishlist";
 import { useWishlist } from "./hooks/useWishlist";
 import Wishlist from "./pages/Wishlist";
 import Contact from "./pages/Contact";
+import Offers from "./pages/Offers";
 import './App.css'
 
 const products = [
@@ -848,6 +849,7 @@ function App() {
           <Route path="/login" element={<Account />} />
           <Route path="/my-account" element={<Account />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/offers" element={<Offers />} />
           <Route path="/cart" element={
   <div className="app-container">
     <Navbar />
