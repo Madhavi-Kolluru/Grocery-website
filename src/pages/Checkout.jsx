@@ -1,11 +1,17 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { useCart } from "../hooks/useCart";
 import "../styles/Checkout.css";
 
 function Checkout() {
-  const [cartItems, setCartItems] = useState(() => {
-    return JSON.parse(localStorage.getItem("cartItems") || "[]");
-  });
+  const {
+    cartItems,
+    updateQuantity,
+    removeFromCart,
+    subtotal,
+    deliveryFee,
+    total,
+  } = useCart();
 
   const [addresses, setAddresses] = useState([
     {
@@ -31,36 +37,6 @@ function Checkout() {
     phone: "",
   });
 
-  useEffect(() => {
-    localStorage.setItem("cartItems", JSON.stringify(cartItems));
-  }, [cartItems]);
-
-  const increaseQuantity = (id) => {
-    setCartItems((items) =>
-      items.map((item) =>
-        item.id === id
-          ? { ...item, quantity: (item.quantity || 1) + 1 }
-          : item
-      )
-    );
-  };
-
-  const decreaseQuantity = (id) => {
-    setCartItems((items) =>
-      items
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantity: (item.quantity || 1) - 1 }
-            : item
-        )
-        .filter((item) => (item.quantity || 1) > 0)
-    );
-  };
-
-  const deleteProduct = (id) => {
-    setCartItems((items) => items.filter((item) => item.id !== id));
-  };
-
   const handleAddAddress = (e) => {
     e.preventDefault();
 
@@ -82,12 +58,6 @@ function Checkout() {
 
     setShowAddressForm(false);
   };
-
-  const total = cartItems.reduce(
-    (sum, item) =>
-      sum + Number(item.price) * (item.quantity || 1),
-    0
-  );
 
   return (
     <main className="checkout-page">
@@ -147,7 +117,6 @@ function Checkout() {
               </div>
             ))}
 
-            {/* ADD ADDRESS BUTTON */}
             <button
               type="button"
               className="add-address-btn"
@@ -156,7 +125,6 @@ function Checkout() {
               {showAddressForm ? "− Close Form" : "+ Add New Address"}
             </button>
 
-            {/* ADD ADDRESS FORM */}
             {showAddressForm && (
               <form
                 className="address-form"
@@ -221,25 +189,39 @@ function Checkout() {
               <div className="summary-products">
                 {cartItems.map((item) => (
                   <div className="summary-product" key={item.id}>
-                    <img src={item.image} alt={item.name} />
+                    <img
+                      src={
+                        item.image ||
+                        (item.file ? `/images/${item.file}` : "")
+                      }
+                      alt={item.name}
+                    />
 
                     <div className="summary-product-info">
                       <h3>{item.name}</h3>
+
+                      <p>{item.weight || item.unit}</p>
+
                       <p>₹{item.price}</p>
 
                       <div className="quantity-controls">
                         <button
                           type="button"
-                          onClick={() => decreaseQuantity(item.id)}
+                          onClick={() =>
+                            updateQuantity(item.id, item.quantity - 1)
+                          }
+                          disabled={item.quantity <= 1}
                         >
                           −
                         </button>
 
-                        <span>{item.quantity || 1}</span>
+                        <span>{item.quantity}</span>
 
                         <button
                           type="button"
-                          onClick={() => increaseQuantity(item.id)}
+                          onClick={() =>
+                            updateQuantity(item.id, item.quantity + 1)
+                          }
                         >
                           +
                         </button>
@@ -248,14 +230,13 @@ function Checkout() {
 
                     <div className="product-actions">
                       <strong>
-                        ₹
-                        {Number(item.price) * (item.quantity || 1)}
+                        ₹{Number(item.price) * item.quantity}
                       </strong>
 
                       <button
                         type="button"
                         className="delete-product"
-                        onClick={() => deleteProduct(item.id)}
+                        onClick={() => removeFromCart(item.id)}
                         title="Remove product"
                         aria-label={`Remove ${item.name}`}
                       >
@@ -268,15 +249,27 @@ function Checkout() {
             )}
 
             <div className="summary-total">
-              <span>Total</span>
-              <strong>₹{total}</strong>
+              <div>
+                <span>Subtotal</span>
+                <strong>₹{subtotal}</strong>
+              </div>
+
+              <div>
+                <span>Delivery Fee</span>
+                <strong>
+                  {deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}
+                </strong>
+              </div>
+
+              <div>
+                <span>Total</span>
+                <strong>₹{total}</strong>
+              </div>
             </div>
 
             <button
               className="continue-payment-btn"
-              disabled={
-                cartItems.length === 0 || !selectedAddress
-              }
+              disabled={cartItems.length === 0 || !selectedAddress}
             >
               Continue to Payment →
             </button>
