@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useCart } from "../hooks/useCart";
 import "../styles/Navbar.css";
 
 export default function Navbar() {
@@ -8,6 +9,7 @@ export default function Navbar() {
   const [search, setSearch] = useState("");
 
   const navigate = useNavigate();
+  const { itemCount } = useCart();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -15,6 +17,7 @@ export default function Navbar() {
     if (search.trim()) {
       navigate(`/products?search=${encodeURIComponent(search.trim())}`);
       setSearch("");
+      closeMenu();
     }
   };
 
@@ -22,14 +25,13 @@ export default function Navbar() {
 
   return (
     <nav className="main-navbar">
-
-      {/* Logo */}
       <Link to="/" className="brand-logo" onClick={closeMenu}>
         <span className="brand-icon">🌿</span>
-        <span>Fresh<span className="brand-highlight">Cart</span></span>
+        <span>
+          Fresh<span className="brand-highlight">Cart</span>
+        </span>
       </Link>
 
-      {/* Mobile Menu Button */}
       <button
         className="menu-toggle"
         onClick={() => setMenuOpen(!menuOpen)}
@@ -39,9 +41,7 @@ export default function Navbar() {
         {menuOpen ? "✕" : "☰"}
       </button>
 
-      {/* Navigation Content */}
       <div className={`navbar-content ${menuOpen ? "active" : ""}`}>
-
         <div className="nav-links">
           <Link to="/" onClick={closeMenu}>Home</Link>
           <Link to="/products" onClick={closeMenu}>Products</Link>
@@ -51,7 +51,6 @@ export default function Navbar() {
           <Link to="/contact" onClick={closeMenu}>Contact</Link>
         </div>
 
-        {/* Search Bar */}
         <form className="navbar-search" onSubmit={handleSearch}>
           <input
             type="text"
@@ -64,9 +63,7 @@ export default function Navbar() {
           </button>
         </form>
 
-        {/* Navbar Icons */}
         <div className="navbar-actions">
-
           <Link
             to="/login"
             className="nav-icon"
@@ -90,14 +87,13 @@ export default function Navbar() {
           <Link
             to="/cart"
             className="nav-icon cart-icon"
-            aria-label="Shopping Cart"
+            aria-label={`Shopping Cart, ${itemCount} items`}
             title="Shopping Cart"
             onClick={closeMenu}
           >
             🛒
-            <span className="cart-count">0</span>
+            <span className="cart-count">{itemCount}</span>
           </Link>
-
         </div>
       </div>
     </nav>
