@@ -90,21 +90,26 @@ const categories = [
 ];
 
 const bestsellers = [
-    { name: "Red Apples", weight: "500 g", price: 120, old: 140, badge: "15% OFF", img: IMAGES.apple },
-    { name: "Banana (Robusta)", weight: "1 kg", price: 48, img: IMAGES.banana },
-    { name: "Tomatoes", weight: "500 g", price: 30, img: IMAGES.tomato },
-    { name: "Broccoli", weight: "250 g", price: 60, img: IMAGES.broccoli },
+    { id: 1, name: "Red Apples", weight: "500 g", price: 120, old: 140, badge: "15% OFF", img: IMAGES.apple },
+    { id: 2, name: "Banana (Robusta)", weight: "1 kg", price: 48, img: IMAGES.banana },
+    { id: 3, name: "Tomatoes", weight: "500 g", price: 30, img: IMAGES.tomato },
+    { id: 4, name: "Broccoli", weight: "250 g", price: 60, img: IMAGES.broccoli },
 ];
 
 function ProductCard({ p, onAdd }) {
     const [qty, setQty] = useState(1);
     const [liked, setLiked] = useState(false);
+    const [added, setAdded] = useState(false);
 
     return (
         <article className="product-card">
             {p.badge && <span className="badge">{p.badge}</span>}
-            <button className={`wish ${liked ? "liked" : ""}`}
-                aria-label="Add to wishlist" onClick={() => setLiked(!liked)}>
+
+            <button
+                className={`wish ${liked ? "liked" : ""}`}
+                aria-label="Add to wishlist"
+                onClick={() => setLiked(!liked)}
+            >
                 <HeartIcon size={16} />
             </button>
 
@@ -114,6 +119,7 @@ function ProductCard({ p, onAdd }) {
 
             <h3>{p.name}</h3>
             <p className="weight">{p.weight}</p>
+
             <p className="price">
                 <strong>₹{p.price}</strong>
                 {p.old && <s>₹{p.old}</s>}
@@ -121,14 +127,31 @@ function ProductCard({ p, onAdd }) {
 
             <div className="card-actions">
                 <div className="qty">
-                    <button onClick={() => setQty(Math.max(1, qty - 1))}
-                        aria-label="Decrease quantity">−</button>
+                    <button
+                        onClick={() => setQty(Math.max(1, qty - 1))}
+                        aria-label="Decrease quantity"
+                    >
+                        −
+                    </button>
+
                     <span>{qty}</span>
-                    <button onClick={() => setQty(qty + 1)}
-                        aria-label="Increase quantity">+</button>
+
+                    <button
+                        onClick={() => setQty(qty + 1)}
+                        aria-label="Increase quantity"
+                    >
+                        +
+                    </button>
                 </div>
-                <button className="btn btn-sm" onClick={() => onAdd(p, qty)}>
-                    Add to Cart
+
+                <button
+                    className={`btn btn-sm ${added ? "added" : ""}`}
+                    onClick={() => {
+                        onAdd(p, qty);
+                        setAdded(true);
+                    }}
+                >
+                    {added ? "✓ Added" : "Add to Cart"}
                 </button>
             </div>
         </article>

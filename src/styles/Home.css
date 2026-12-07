@@ -566,3 +566,9 @@
     gap: 10px;
   }
 }
+
+.product-card .btn.added {
+    background-color: #2e8b57;
+    color: #fff;
+    border-color: #2e8b57;
+}
