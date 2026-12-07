@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "../components/Navbar";
+
 import "../styles/Account.css";
 
 const emptyForm = {
@@ -86,7 +86,7 @@ export default function Account() {
 
   return (
     <div className="account-page">
-      <Navbar />
+
       <main className="account-shell">
         <section className="account-card" aria-labelledby="account-title">
           <div className="account-image" role="img" aria-label="Fresh vegetables in a basket" />
