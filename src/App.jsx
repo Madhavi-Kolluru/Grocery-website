@@ -135,7 +135,7 @@ const products = [
     unit: "400 g",
     rating: 4.6,
     image:
-      "https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=700&q=85",
+    "https://khamerahouse.com/cdn/shop/products/PlainSourdough1.jpg?v=1734450286&width=1946",
   },
   {
     id: 12,
@@ -205,7 +205,7 @@ const products = [
     unit: "300 ml",
     rating: 4.7,
     image:
-      "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=700&q=85",
+    "https://c.ndtvimg.com/2024-05/4mcov1bg_coconut-water-_625x300_11_May_24.jpg?im=FeatureCrop%2Calgorithm%3Ddnn%2Cwidth%3D620%2Cheight%3D350",
   },
   {
     id: 19,
@@ -265,7 +265,7 @@ const products = [
     unit: "500 ml",
     rating: 4.5,
     image:
-      "https://images.unsplash.com/photo-1513558161293-cdab7a9a7a5b?auto=format&fit=crop&w=700&q=85",
+    "https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAxL3dvcmxkZmFjZXNsYWJfcGhvdG9fb2ZfZ2xhc3Nfb2ZfbGVtb25hZGVfb25fd2hpdGVfdGFibGVfbWluaW1hbF9mZjZkYjc2Zi0wMmUzLTRiMWUtOWU5OC1kNjAzOGZkNjE5ZjhfMS5qcGc.jpg" ,
   },
   {
     id: 25,
@@ -315,7 +315,7 @@ const products = [
     unit: "80 g",
     rating: 4.3,
     image:
-      "https://images.unsplash.com/photo-1599599810694-b5ac4ddf8a9b?auto=format&fit=crop&w=700&q=85",
+    "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/masala_phool_makana.jpg",
   },
   {
     id: 30,
@@ -375,7 +375,7 @@ const products = [
     unit: "200 g",
     rating: 4.5,
     image:
-      "https://images.unsplash.com/photo-1536591375667-f4ad9a29e8ed?auto=format&fit=crop&w=700&q=85",
+    "https://tropicalnutsbrasil.com/__l5e/assets-v1/180db7ce-51a1-48e6-b8ab-e8682ecd73dc/bowl.png",
   },
   {
     id: 36,
@@ -395,7 +395,7 @@ const products = [
     unit: "1 pc",
     rating: 4.4,
     image:
-      "https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1563114773-84221bd62daa?auto=format&fit=crop&w=700&q=85",
   },
   {
     id: 38,
@@ -415,7 +415,7 @@ const products = [
     unit: "500 ml",
     rating: 4.8,
     image:
-      "https://images.unsplash.com/photo-1501446529957-6226bd447c46?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=85",
   },
   {
     id: 40,
