@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 import "../styles/Navbar.css";
@@ -71,7 +72,7 @@ export default function Navbar() {
             title="My Account"
             onClick={closeMenu}
           >
-            ♙
+            <i className="bi bi-person"></i>
           </Link>
 
           <Link
@@ -91,7 +92,7 @@ export default function Navbar() {
             title="Shopping Cart"
             onClick={closeMenu}
           >
-            🛒
+          <i className="bi bi-basket3"></i>
             <span className="cart-count">{itemCount}</span>
           </Link>
         </div>
