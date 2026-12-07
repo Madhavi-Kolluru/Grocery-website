@@ -49,7 +49,7 @@ function About() {
 
   return (
     <>
-      <Navbar />
+    
 
       <main className="about-page">
 
@@ -282,7 +282,7 @@ function About() {
 
       </main>
 
-      <Footer />
+
     </>
   );
 }

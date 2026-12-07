@@ -66,7 +66,7 @@ function ShopByCategory() {
 
   return (
     <>
-      <Navbar />
+   
 
       <main className="category-page">
 
@@ -155,7 +155,7 @@ function ShopByCategory() {
 
       </main>
 
-      <Footer />
+  
     </>
   );
 }

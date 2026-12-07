@@ -885,31 +885,38 @@ function ProductsPage() {
   );
 }
 
+
+function AppLayout({ children }) {
+  return (
+    <div className="app-container">
+      <Navbar />
+
+      <main className="main-content">
+        {children}
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
 function HomePage() {
   const { addToCart } = useCart();
 
-  return (
-    <div className="app-container">
-      <Navbar />
-      <main className="main-content">
-        <Home onAddToCart={addToCart} />
-      </main>
-      <Footer />
-    </div>
-  );
+  return <Home onAddToCart={addToCart} />;
 }
 
-function CheckoutPage() {
-  return (
-    <div className="app-container">
-      <Navbar />
-      <main className="main-content">
-        <Checkout />
-      </main>
-      <Footer />
-    </div>
-  );
-}
+// function CheckoutPage() {
+//   return (
+//     <div className="app-container">
+//       <Navbar />
+//       <main className="main-content">
+//         <Checkout />
+//       </main>
+//       <Footer />
+//     </div>
+//   );
+// }
 
 function App() {
   return (
@@ -917,62 +924,127 @@ function App() {
       <CartProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/products" element={<ProductsPage />} />
-            <Route path="/categories" element={<CategoriesPage />} />
-            <Route path="/login" element={<Account />} />
-            <Route path="/my-account" element={<Account />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/offers" element={<Offers />} />
-            <Route path="/about" element={<About />} />
+
+            <Route
+              path="/"
+              element={
+                <AppLayout>
+                  <HomePage />
+                </AppLayout>
+              }
+            />
+
+            <Route
+              path="/products"
+              element={
+                <AppLayout>
+                  <ProductsPage />
+                </AppLayout>
+              }
+            />
+
+            <Route
+              path="/categories"
+              element={
+                <AppLayout>
+                  <CategoriesPage />
+                </AppLayout>
+              }
+            />
+
+            <Route
+              path="/login"
+              element={
+                <AppLayout>
+                  <Account />
+                </AppLayout>
+              }
+            />
+
+            <Route
+              path="/my-account"
+              element={
+                <AppLayout>
+                  <Account />
+                </AppLayout>
+              }
+            />
+
+            <Route
+              path="/contact"
+              element={
+                <AppLayout>
+                  <Contact />
+                </AppLayout>
+              }
+            />
+
+            <Route
+              path="/offers"
+              element={
+                <AppLayout>
+                  <Offers />
+                </AppLayout>
+              }
+            />
+
+            <Route
+              path="/about"
+              element={
+                <AppLayout>
+                  <About />
+                </AppLayout>
+              }
+            />
 
             <Route
               path="/product/:id"
               element={
-                <div className="app-container">
-                  <Navbar />
-                  <main className="main-content">
-                    <ProductDetails products={products} />
-                  </main>
-                  <Footer />
-                </div>
+                <AppLayout>
+                  <ProductDetails products={products} />
+                </AppLayout>
               }
             />
 
             <Route
               path="/cart"
               element={
-                <div className="app-container">
-                  <Navbar />
-                  <main className="main-content">
-                    <Cart />
-                  </main>
-                  <Footer />
-                </div>
+                <AppLayout>
+                  <Cart />
+                </AppLayout>
               }
             />
 
-            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route
+              path="/checkout"
+              element={
+                <AppLayout>
+                  <Checkout />
+                </AppLayout>
+              }
+            />
 
             <Route
               path="/wishlist"
               element={
-                <div className="app-container">
-                  <Navbar />
-                  <main className="main-content">
-                    <Wishlist />
-                  </main>
-                  <Footer />
-                </div>
+                <AppLayout>
+                  <Wishlist />
+                </AppLayout>
               }
             />
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route
+              path="*"
+              element={<Navigate to="/" replace />}
+            />
+
           </Routes>
         </BrowserRouter>
       </CartProvider>
     </WishlistProvider>
   );
 }
+
+
 
 export default App;

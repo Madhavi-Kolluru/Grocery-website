@@ -55,7 +55,7 @@ function Contact() {
 
   return (
     <>
-      <Navbar />
+  
 
       <main className="contact-page">
 
@@ -267,7 +267,7 @@ function Contact() {
 
       </main>
 
-      <Footer />
+   
     </>
   );
 }

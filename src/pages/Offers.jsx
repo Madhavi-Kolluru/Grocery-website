@@ -67,7 +67,7 @@ function Offers() {
 
   return (
     <>
-      <Navbar />
+  
 
       <main className="offers-page">
 
@@ -254,7 +254,7 @@ function Offers() {
 
       </main>
 
-      <Footer />
+   
     </>
   );
 }
