@@ -90,10 +90,40 @@ const categories = [
 ];
 
 const bestsellers = [
-    { id: 1, name: "Red Apples", weight: "500 g", price: 120, old: 140, badge: "15% OFF", img: IMAGES.apple },
-    { id: 2, name: "Banana (Robusta)", weight: "1 kg", price: 48, img: IMAGES.banana },
-    { id: 3, name: "Tomatoes", weight: "500 g", price: 30, img: IMAGES.tomato },
-    { id: 4, name: "Broccoli", weight: "250 g", price: 60, img: IMAGES.broccoli },
+  {
+    id: "home-1",
+    name: "Red Apples",
+    weight: "500 g",
+    price: 120,
+    old: 140,
+    badge: "15% OFF",
+    img: IMAGES.apple,
+    image: IMAGES.apple,
+  },
+  {
+    id: "home-2",
+    name: "Banana (Robusta)",
+    weight: "1 kg",
+    price: 48,
+    img: IMAGES.banana,
+    image: IMAGES.banana,
+  },
+  {
+    id: "home-3",
+    name: "Tomatoes",
+    weight: "500 g",
+    price: 30,
+    img: IMAGES.tomato,
+    image: IMAGES.tomato,
+  },
+  {
+    id: "home-4",
+    name: "Broccoli",
+    weight: "250 g",
+    price: 60,
+    img: IMAGES.broccoli,
+    image: IMAGES.broccoli,
+  },
 ];
 
 function ProductCard({ p, onAdd }) {
