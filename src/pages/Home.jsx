@@ -225,16 +225,19 @@ export default function Home({ onAddToCart = () => { } }) {
                 </section>
 
                 <section className="container section">
-                    <h2 className="section-title center"><span>Shop by Category</span></h2>
-                    <div className="cat-row">
-                        {categories.map((c) => (
-                            <a href="/categories" className="cat-tile" key={c.name}>
-                                <ImageSlot src={c.img} alt={c.name} />
-                                <span>{c.name}</span>
-                            </a>
-                        ))}
-                    </div>
-                </section>
+    <h2 className="section-title center">
+        <span>Shop by Category</span>
+    </h2>
+
+    <div className="cat-row">
+        {categories.map((c) => (
+            <a href="/categories" className="cat-tile" key={c.name}>
+                <ImageSlot src={c.img} alt={c.name} />
+                <span>{c.name}</span>
+            </a>
+        ))}
+    </div>
+</section>
 
                 <section className="container section">
                     <div className="section-head">
