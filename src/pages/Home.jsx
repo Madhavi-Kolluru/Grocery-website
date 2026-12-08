@@ -125,6 +125,22 @@ const bestsellers = [
     img: IMAGES.broccoli,
     image: IMAGES.broccoli,
   },
+  {
+    id: "home-5",
+    name: "Fresh Oranges",
+    weight: "500 g",
+    price: 80,
+    img: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=500&q=80",
+    image: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=500&q=80",
+  },
+    {
+    id: "home-6",
+    name: "Fresh Carrots",
+    weight: "500 g",
+    price: 40,
+    img: "https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=500&q=80",
+    image: "https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=500&q=80",
+  },
 ];
 
 
