@@ -274,7 +274,7 @@ export default function Home({ onAddToCart = () => { } }) {
                 <section className="container deals-section">
                     <div className="deals">
                         <div className="deals-left">
-                            <ImageSlot src={IMAGES.dealsLeaf} alt="Fresh green leaves" />
+                            {/* <ImageSlot src={IMAGES.dealsLeaf} alt="Fresh green leaves" /> */}
                         </div>
                         <h2 className="deals-title"><span>Weekend</span><span>Fresh Deals</span></h2>
                         <div className="deals-offer">
