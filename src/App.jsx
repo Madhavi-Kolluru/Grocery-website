@@ -889,7 +889,7 @@ function ProductsPage() {
 function AppLayout({ children }) {
   return (
     <div className="app-container">
-      <Navbar />
+      <Navbar products={products} />
 
       <main className="main-content">
         {children}
