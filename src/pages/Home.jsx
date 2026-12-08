@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/Home.css";
+import { useWishlist } from "../hooks/useWishlist";
 const IMAGES = {
     hero: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85",
     fruits: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=80",
@@ -126,10 +127,26 @@ const bestsellers = [
   },
 ];
 
+
 function ProductCard({ p, onAdd }) {
     const [qty, setQty] = useState(1);
-    const [liked, setLiked] = useState(false);
     const [added, setAdded] = useState(false);
+
+    const {
+        addToWishlist,
+        removeFromWishlist,
+        isWishlisted
+    } = useWishlist();
+
+    const liked = isWishlisted(p.id);
+
+    const handleWishlist = () => {
+        if (liked) {
+            removeFromWishlist(p.id);
+        } else {
+            addToWishlist(p);
+        }
+    };
 
     return (
         <article className="product-card">
@@ -137,8 +154,8 @@ function ProductCard({ p, onAdd }) {
 
             <button
                 className={`wish ${liked ? "liked" : ""}`}
-                aria-label="Add to wishlist"
-                onClick={() => setLiked(!liked)}
+                aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
+                onClick={handleWishlist}
             >
                 <HeartIcon size={16} />
             </button>
@@ -187,6 +204,7 @@ function ProductCard({ p, onAdd }) {
         </article>
     );
 }
+
 
 export default function Home({ onAddToCart = () => { } }) {
     return (

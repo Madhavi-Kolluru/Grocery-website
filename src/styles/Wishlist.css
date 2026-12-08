@@ -179,3 +179,10 @@
     font-size: 28px;
   }
 }
+
+.wishlist-add-button.added {
+  background-color: #a58b46;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 1;
+}

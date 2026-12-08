@@ -6,68 +6,81 @@ import "../styles/Wishlist.css";
 
 export default function Wishlist() {
   const { wishlistItems, removeFromWishlist } = useWishlist();
-  const { addToCart } = useCart();
+  const { addToCart, cartItems } = useCart();
 
   return (
-    <section className="wishlist-page">
+    <div className="wishlist-page">
       <div className="wishlist-heading">
-        <div>
-          <p className="wishlist-eyebrow">YOUR FAVOURITES</p>
-          <h1>My Wishlist</h1>
-          <p>{wishlistItems.length} items</p>
-        </div>
+        <p className="wishlist-eyebrow">YOUR FAVOURITES</p>
+        <h1>My Wishlist</h1>
+        <p>{wishlistItems.length} items</p>
       </div>
 
       {wishlistItems.length === 0 ? (
         <div className="empty-wishlist">
           <div className="empty-heart">♡</div>
           <h2>Your wishlist is empty</h2>
-          <p>Save your favourite products here for later.</p>
-          <Link to="/products" className="wishlist-shop-button">
-            Explore Products
+          <p>Save your favourite products here!</p>
+          <Link to="/" className="wishlist-shop-button">
+            Continue Shopping
           </Link>
         </div>
       ) : (
         <div className="wishlist-grid">
-          {wishlistItems.map((item) => (
-            <article className="wishlist-card" key={item.id}>
-              <button
-                className="wishlist-heart active"
-                onClick={() => removeFromWishlist(item.id)}
-                aria-label={`Remove ${item.name} from wishlist`}
-              >
-                ♥
-              </button>
+          {wishlistItems.map((item) => {
+            const isAdded = cartItems.some(
+              (cartItem) => cartItem.id === item.id
+            );
 
-              <div className="wishlist-image">
-                <img
-                  src={item.image || (item.file ? `/images/${item.file}` : "")}
-                  alt={item.name}
-                />
-              </div>
+            const productImage =
+              item.image || (item.file ? `/images/${item.file}` : "");
 
-              <div className="wishlist-details">
-                <h3>{item.name}</h3>
-                <p>{item.weight || item.unit}</p>
+            return (
+              <div className="wishlist-card" key={item.id}>
+                <button
+                  className="wishlist-heart active"
+                  onClick={() => removeFromWishlist(item.id)}
+                  aria-label="Remove from wishlist"
+                >
+                  ♥
+                </button>
 
-                <div className="wishlist-price">
-                  <strong>₹{item.price}</strong>
-                  {item.oldPrice && (
-                    <del>₹{item.oldPrice}</del>
+                <div className="wishlist-image">
+                  {productImage && (
+                    <img src={productImage} alt={item.name} />
                   )}
                 </div>
 
-                <button
-                  className="wishlist-add-button"
-                  onClick={() => addToCart(item)}
-                >
-                  Add to Cart
-                </button>
+                <div className="wishlist-details">
+                  <h3>{item.name}</h3>
+
+                  <p className="wishlist-weight">
+                    {item.weight || item.quantity || ""}
+                  </p>
+
+                  <div className="wishlist-price">
+                    <strong>₹{item.price}</strong>
+
+                    {item.originalPrice && (
+                      <del>₹{item.originalPrice}</del>
+                    )}
+                  </div>
+
+                  <button
+                    className={`wishlist-add-button ${
+                      isAdded ? "added" : ""
+                    }`}
+                    onClick={() => addToCart(item)}
+                    disabled={isAdded}
+                  >
+                    {isAdded ? "✓ Added" : "Add to Cart"}
+                  </button>
+                </div>
               </div>
-            </article>
-          ))}
+            );
+          })}
         </div>
       )}
-    </section>
+    </div>
   );
 }
